@@ -62,7 +62,7 @@ scan() {
 
 wait_ssh
 guest "sudo cloud-init status --wait >/dev/null || true"
-guest "sudo dnf -y -q install scap-security-guide openscap-scanner ansible-core >/dev/null && sudo ansible-galaxy collection install -p /usr/share/ansible/collections community.general ansible.posix >/dev/null"
+guest "sudo dnf -y -q install scap-security-guide openscap-scanner ansible-core initscripts-service >/dev/null && sudo ansible-galaxy collection install -p /usr/share/ansible/collections community.general ansible.posix >/dev/null"
 
 echo "== baseline scan"
 scan baseline
@@ -80,8 +80,11 @@ wait_ssh
 scan hardened
 
 echo "== export image"
-guest "sudo cloud-init clean --logs && sudo rm -rf /etc/ssh/ssh_host_* && sudo userdel -rf builder; sudo systemctl poweroff" || true
-for _ in $(seq 60); do kill -0 "$(cat qemu.pid)" 2>/dev/null || break; sleep 2; done
+# One sudo call: once the build account is gone, a second sudo would fail.
+guest "sudo sh -c 'cloud-init clean --logs; rm -f /etc/ssh/ssh_host_* /etc/sudoers.d/90-cloud-init-users; userdel -rf builder; systemctl poweroff'" || true
+alive() { [ -f qemu.pid ] && kill -0 "$(cat qemu.pid)" 2>/dev/null; }
+for _ in $(seq 150); do alive || break; sleep 2; done
+if alive; then echo "guest did not power off, refusing to export a running disk"; exit 1; fi
 qemu-img convert -c -O qcow2 disk.qcow2 ../stig-almalinux9.qcow2
 qemu-img convert -O vmdk -o subformat=streamOptimized disk.qcow2 ../stig-almalinux9.vmdk
 (cd .. && sha256sum stig-almalinux9.qcow2 stig-almalinux9.vmdk > SHA256SUMS)

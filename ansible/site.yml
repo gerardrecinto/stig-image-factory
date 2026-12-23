@@ -25,3 +25,37 @@
         permanent: true
         immediate: true
         state: enabled
+
+    # The three high severity rules the STIG playbook leaves failing on a cloud image.
+    - name: Check FIPS state
+      ansible.builtin.command: fips-mode-setup --is-enabled
+      register: fips
+      changed_when: false
+      failed_when: false
+
+    - name: Turn on FIPS mode (takes effect at the reboot that follows)
+      ansible.builtin.command: fips-mode-setup --enable
+      when: fips.rc != 0
+      changed_when: true
+
+    - name: Rename the GRUB superuser away from root
+      ansible.builtin.replace:
+        path: /etc/grub.d/01_users
+        regexp: '(set superusers=|password_pbkdf2 )"?root"?'
+        replace: '\1grubadmin'
+
+    # Random and never stored, so nobody can edit boot entries until the operator
+    # runs grub2-setpassword. Normal boot does not ask for it.
+    - name: Set a GRUB password
+      ansible.builtin.shell: |
+        set -o pipefail
+        p=$(head -c 24 /dev/urandom | base64)
+        printf '%s\n%s\n' "$p" "$p" | grub2-setpassword
+      args:
+        executable: /bin/bash
+        creates: /boot/grub2/user.cfg
+      no_log: true
+
+    - name: Rebuild the GRUB config
+      ansible.builtin.command: grub2-mkconfig -o /boot/grub2/grub.cfg
+      changed_when: true
