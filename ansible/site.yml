@@ -41,7 +41,7 @@
     - name: Rename the GRUB superuser away from root
       ansible.builtin.replace:
         path: /etc/grub.d/01_users
-        regexp: '(set superusers=|password_pbkdf2 )"?root"?'
+        regexp: '(set superusers="|password_pbkdf2 )root'
         replace: '\1grubadmin'
 
     # Random and never stored, so nobody can edit boot entries until the operator
