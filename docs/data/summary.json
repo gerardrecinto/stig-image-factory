@@ -1,0 +1,5306 @@
+{
+ "profile": "DISA STIG (scap-security-guide)",
+ "baseline": {
+  "passed": 162,
+  "total": 424,
+  "percent": 38.2
+ },
+ "hardened": {
+  "passed": 412,
+  "total": 428,
+  "percent": 96.3
+ },
+ "blocking": [],
+ "expiredWaivers": [],
+ "gate": "pass",
+ "rules": [
+  {
+   "rule": "account_disable_post_pw_expiration",
+   "title": "Set Account Expiration Following Inactivity",
+   "severity": "medium",
+   "refs": [
+    "IA-4(e)",
+    "AC-2(3)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "account_password_pam_faillock_password_auth",
+   "title": "Configure the Use of the pam_faillock.so Module in the /etc/pam.d/password-auth File.",
+   "severity": "medium",
+   "refs": [
+    "AC-7 (a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "account_password_pam_faillock_system_auth",
+   "title": "Configure the Use of the pam_faillock.so Module in the /etc/pam.d/system-auth File.",
+   "severity": "medium",
+   "refs": [
+    "AC-7 (a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "account_password_selinux_faillock_dir",
+   "title": "An SELinux Context must be configured for the pam_faillock.so records directory",
+   "severity": "medium",
+   "refs": [
+    "AC-7 (a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "account_unique_id",
+   "title": "Ensure All Accounts on the System Have Unique User IDs",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_authorized_local_users",
+   "title": "Only Authorized Local User Accounts Exist on Operating System",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_have_homedir_login_defs",
+   "title": "Ensure Home Directories are Created for New Users",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_logon_fail_delay",
+   "title": "Ensure the Logon Failure Delay is Set Correctly in login.defs",
+   "severity": "medium",
+   "refs": [
+    "AC-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_max_concurrent_login_sessions",
+   "title": "Limit the Number of Concurrent Login Sessions Allowed Per User",
+   "severity": "low",
+   "refs": [
+    "AC-10",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_maximum_age_login_defs",
+   "title": "Set Password Maximum Age",
+   "severity": "medium",
+   "refs": [
+    "IA-5(f)",
+    "IA-5(1)(d)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_minimum_age_login_defs",
+   "title": "Set Password Minimum Age",
+   "severity": "medium",
+   "refs": [
+    "IA-5(f)",
+    "IA-5(1)(d)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_no_uid_except_zero",
+   "title": "Verify Only Root Has UID 0",
+   "severity": "high",
+   "refs": [
+    "IA-2",
+    "AC-6(5)",
+    "IA-4(b)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_all_shadowed_sha512",
+   "title": "Verify All Account Password Hashes are Shadowed with SHA512",
+   "severity": "medium",
+   "refs": [
+    "IA-5(1)(c)",
+    "IA-5(1).1(v)",
+    "IA-7",
+    "IA-7.1"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_dcredit",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Digit Characters",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_dictcheck",
+   "title": "Ensure PAM Enforces Password Requirements - Prevent the Use of Dictionary Words",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_difok",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Different Characters",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(b)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_enforce_root",
+   "title": "Ensure PAM Enforces Password Requirements - Enforce for root User",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_lcredit",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Lowercase Characters",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_maxclassrepeat",
+   "title": "Ensure PAM Enforces Password Requirements - Maximum Consecutive Repeating Characters from Same Character Class",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_maxrepeat",
+   "title": "Set Password Maximum Consecutive Repeating Characters",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_minclass",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Different Categories",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_minlen",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Length",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_ocredit",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Special Characters",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_pwquality_password_auth",
+   "title": "Ensure PAM password complexity module is enabled in password-auth",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_pwquality_retry",
+   "title": "Ensure PAM Enforces Password Requirements - Authentication Retry Prompts Permitted Per-Session in /etc/security/pwquality.conf",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_pwquality_system_auth",
+   "title": "Ensure PAM password complexity module is enabled in system-auth",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_ucredit",
+   "title": "Ensure PAM Enforces Password Requirements - Minimum Uppercase Characters",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(a)",
+    "CM-6(a)",
+    "IA-5(4)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_unix_rounds_password_auth",
+   "title": "Set number of Password Hashing Rounds - password-auth",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_pam_unix_rounds_system_auth",
+   "title": "Set number of Password Hashing Rounds - system-auth",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_set_max_life_existing",
+   "title": "Set Existing Passwords Maximum Age",
+   "severity": "medium",
+   "refs": [
+    "IA-5(f)",
+    "IA-5(1)(d)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_password_set_min_life_existing",
+   "title": "Set Existing Passwords Minimum Age",
+   "severity": "medium",
+   "refs": [
+    "IA-5(f)",
+    "IA-5(1)(d)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_passwords_pam_faillock_audit",
+   "title": "Account Lockouts Must Be Logged",
+   "severity": "medium",
+   "refs": [
+    "AC-7 (a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_passwords_pam_faillock_deny",
+   "title": "Lock Accounts After Failed Password Attempts",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_passwords_pam_faillock_deny_root",
+   "title": "Configure the root Account for Failed Password Attempts",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-7(b)",
+    "IA-5(c)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_passwords_pam_faillock_dir",
+   "title": "Lock Accounts Must Persist",
+   "severity": "medium",
+   "refs": [
+    "AC-7(b)",
+    "AC-7(a)",
+    "AC-7.1(ii)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_passwords_pam_faillock_interval",
+   "title": "Set Interval For Counting Failed Password Attempts",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_passwords_pam_faillock_unlock_time",
+   "title": "Set Lockout Time for Failed Password Attempts",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-7(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_tmout",
+   "title": "Set Interactive Session Timeout",
+   "severity": "medium",
+   "refs": [
+    "AC-12",
+    "SC-10",
+    "AC-2(5)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_umask_etc_bashrc",
+   "title": "Ensure the Default Bash Umask is Set Correctly",
+   "severity": "medium",
+   "refs": [
+    "AC-6(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_umask_etc_login_defs",
+   "title": "Ensure the Default Umask is Set Correctly in login.defs",
+   "severity": "medium",
+   "refs": [
+    "AC-6(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_umask_etc_profile",
+   "title": "Ensure the Default Umask is Set Correctly in /etc/profile",
+   "severity": "medium",
+   "refs": [
+    "AC-6(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_umask_interactive_users",
+   "title": "Ensure the Default Umask is Set Correctly For Interactive Users",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_user_interactive_home_directory_defined",
+   "title": "All Interactive Users Must Have A Home Directory Defined",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "accounts_user_interactive_home_directory_exists",
+   "title": "All Interactive Users Home Directories Must Exist",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "aide_build_database",
+   "title": "Build and Test AIDE Database",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "aide_check_audit_tools",
+   "title": "Configure AIDE to Verify the Audit Tools",
+   "severity": "medium",
+   "refs": [
+    "AU-9(3)",
+    "AU-9(3).1"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "aide_scan_notification",
+   "title": "Configure Notification of Post-AIDE Scan Details",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "CM-3(5)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "aide_use_fips_hashes",
+   "title": "Configure AIDE to Use FIPS 140-2 for Validating Hashes",
+   "severity": "medium",
+   "refs": [
+    "SI-7",
+    "SI-7(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "aide_verify_acls",
+   "title": "Configure AIDE to Verify Access Control Lists (ACLs)",
+   "severity": "low",
+   "refs": [
+    "SI-7",
+    "SI-7(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "aide_verify_ext_attributes",
+   "title": "Configure AIDE to Verify Extended Attributes",
+   "severity": "low",
+   "refs": [
+    "SI-7",
+    "SI-7(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_privileged_commands_init",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - init",
+   "severity": "medium",
+   "refs": [
+    "AU-12(c)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_privileged_commands_poweroff",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - poweroff",
+   "severity": "medium",
+   "refs": [
+    "AU-12(c)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_privileged_commands_reboot",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - reboot",
+   "severity": "medium",
+   "refs": [
+    "AU-12(c)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_privileged_commands_shutdown",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - shutdown",
+   "severity": "medium",
+   "refs": [
+    "AU-12(c)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_cron_execution",
+   "title": "Audit Any Script or Executable Called by Cron as Root or by Any Privileged User",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_chmod",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - chmod",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_chown",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - chown",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_fchmod",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - fchmod",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_fchmodat",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - fchmodat",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_fchown",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - fchown",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_fchownat",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - fchownat",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_fremovexattr",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - fremovexattr",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_fsetxattr",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - fsetxattr",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_lchown",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - lchown",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_lremovexattr",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - lremovexattr",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_lsetxattr",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - lsetxattr",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_removexattr",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - removexattr",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_setxattr",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - setxattr",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_umount",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - umount",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_dac_modification_umount2",
+   "title": "Record Events that Modify the System's Discretionary Access Controls - umount2",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_execution_chacl",
+   "title": "Record Any Attempts to Run chacl",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_execution_chcon",
+   "title": "Record Any Attempts to Run chcon",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_execution_semanage",
+   "title": "Record Any Attempts to Run semanage",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_execution_setfacl",
+   "title": "Record Any Attempts to Run setfacl",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_execution_setfiles",
+   "title": "Record Any Attempts to Run setfiles",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_execution_setsebool",
+   "title": "Record Any Attempts to Run setsebool",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_file_deletion_events_rename",
+   "title": "Ensure auditd Collects File Deletion Events by User - rename",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_file_deletion_events_renameat",
+   "title": "Ensure auditd Collects File Deletion Events by User - renameat",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_file_deletion_events_rmdir",
+   "title": "Ensure auditd Collects File Deletion Events by User - rmdir",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_file_deletion_events_unlink",
+   "title": "Ensure auditd Collects File Deletion Events by User - unlink",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_file_deletion_events_unlinkat",
+   "title": "Ensure auditd Collects File Deletion Events by User - unlinkat",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_immutable",
+   "title": "Make the auditd Configuration Immutable",
+   "severity": "medium",
+   "refs": [
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_kernel_module_loading_delete",
+   "title": "Ensure auditd Collects Information on Kernel Module Unloading - delete_module",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_kernel_module_loading_finit",
+   "title": "Ensure auditd Collects Information on Kernel Module Loading and Unloading - finit_module",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_kernel_module_loading_init",
+   "title": "Ensure auditd Collects Information on Kernel Module Loading - init_module",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_login_events_faillock",
+   "title": "Record Attempts to Alter Logon and Logout Events - faillock",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_login_events_lastlog",
+   "title": "Record Attempts to Alter Logon and Logout Events - lastlog",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_chage",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - chage",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_chsh",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - chsh",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_crontab",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - crontab",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_gpasswd",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - gpasswd",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_kmod",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - kmod",
+   "severity": "medium",
+   "refs": [
+    "AU-3",
+    "AU-3.1",
+    "AU-12(a)",
+    "AU-12.1(ii)",
+    "AU-12.1(iv)AU-12(c)",
+    "MA-4(1)(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_mount",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - mount",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_newgrp",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - newgrp",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_pam_timestamp_check",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - pam_timestamp_check",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_passwd",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - passwd",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_postdrop",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - postdrop",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_postqueue",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - postqueue",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_ssh_agent",
+   "title": "Record Any Attempts to Run ssh-agent",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_ssh_keysign",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - ssh-keysign",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_su",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - su",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_sudo",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - sudo",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_sudoedit",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - sudoedit",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_umount",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - umount",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_unix_chkpwd",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - unix_chkpwd",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-3",
+    "AU-3.1",
+    "AU-12(a)",
+    "AU-12(c)",
+    "AU-12.1(ii)",
+    "AU-12.1(iv)",
+    "AC-6(9)",
+    "CM-6(a)",
+    "MA-4(1)(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_unix_update",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - unix_update",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_userhelper",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - userhelper",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_privileged_commands_usermod",
+   "title": "Ensure auditd Collects Information on the Use of Privileged Commands - usermod",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_sudoers",
+   "title": "Ensure auditd Collects System Administrator Actions - /etc/sudoers",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_sudoers_d",
+   "title": "Ensure auditd Collects System Administrator Actions - /etc/sudoers.d/",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_suid_privilege_function",
+   "title": "Record Events When Privileged Executables Are Run",
+   "severity": "medium",
+   "refs": [
+    "CM-5(1)",
+    "AU-7(a)",
+    "AU-7(b)",
+    "AU-8(b)",
+    "AU-12(3)",
+    "AC-6(9)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_system_shutdown",
+   "title": "Shutdown System When Auditing Failures Occur",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "SC-24",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_unsuccessful_file_modification_creat",
+   "title": "Record Unsuccessful Access Attempts to Files - creat",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_unsuccessful_file_modification_ftruncate",
+   "title": "Record Unsuccessful Access Attempts to Files - ftruncate",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_unsuccessful_file_modification_open",
+   "title": "Record Unsuccessful Access Attempts to Files - open",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_unsuccessful_file_modification_open_by_handle_at",
+   "title": "Record Unsuccessful Access Attempts to Files - open_by_handle_at",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_unsuccessful_file_modification_openat",
+   "title": "Record Unsuccessful Access Attempts to Files - openat",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_unsuccessful_file_modification_truncate",
+   "title": "Record Unsuccessful Access Attempts to Files - truncate",
+   "severity": "medium",
+   "refs": [
+    "AU-2(d)",
+    "AU-12(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_usergroup_modification_group",
+   "title": "Record Events that Modify User/Group Information - /etc/group",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_usergroup_modification_gshadow",
+   "title": "Record Events that Modify User/Group Information - /etc/gshadow",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_usergroup_modification_opasswd",
+   "title": "Record Events that Modify User/Group Information - /etc/security/opasswd",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_usergroup_modification_passwd",
+   "title": "Record Events that Modify User/Group Information - /etc/passwd",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "audit_rules_usergroup_modification_shadow",
+   "title": "Record Events that Modify User/Group Information - /etc/shadow",
+   "severity": "medium",
+   "refs": [
+    "AC-2(4)",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AC-6(9)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_disk_error_action_stig",
+   "title": "Configure auditd Disk Error Action on Disk Error",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_disk_full_action_stig",
+   "title": "Configure auditd Disk Full Action when Disk Space Is Full",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_retention_action_mail_acct",
+   "title": "Configure auditd mail_acct Action on Low Disk Space",
+   "severity": "medium",
+   "refs": [
+    "IA-5(1)",
+    "AU-5(a)",
+    "AU-5(2)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_retention_admin_space_left_action",
+   "title": "Configure auditd admin_space_left Action on Low Disk Space",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_retention_admin_space_left_percentage",
+   "title": "Configure auditd admin_space_left on Low Disk Space",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_retention_max_log_file_action_stig",
+   "title": "Configure auditd max_log_file_action Upon Reaching Maximum Log Size",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_retention_space_left_action",
+   "title": "Configure auditd space_left Action on Low Disk Space",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_data_retention_space_left_percentage",
+   "title": "Configure auditd space_left on Low Disk Space",
+   "severity": "medium",
+   "refs": [
+    "AU-5(b)",
+    "AU-5(2)",
+    "AU-5(1)",
+    "AU-5(4)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_freq",
+   "title": "Set number of records to cause an explicit flush to audit logs",
+   "severity": "medium",
+   "refs": [
+    "CM-6"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_local_events",
+   "title": "Include Local Events in Audit Logs",
+   "severity": "medium",
+   "refs": [
+    "CM-6"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_log_format",
+   "title": "Resolve information before writing to audit logs",
+   "severity": "low",
+   "refs": [
+    "CM-6",
+    "AU-3"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_name_format",
+   "title": "Set type of computer node name logging in audit logs",
+   "severity": "medium",
+   "refs": [
+    "CM-6",
+    "AU-3"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_overflow_action",
+   "title": "Appropriate Action Must be Setup When the Internal Audit Event Queue is Full",
+   "severity": "medium",
+   "refs": [
+    "AU-4(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "auditd_write_logs",
+   "title": "Write Audit Logs to the Disk",
+   "severity": "medium",
+   "refs": [
+    "CM-6"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "banner_etc_issue",
+   "title": "Modify the System Login Banner",
+   "severity": "medium",
+   "refs": [
+    "AC-8(a)",
+    "AC-8(c)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "chronyd_client_only",
+   "title": "Disable chrony daemon from acting as server",
+   "severity": "low",
+   "refs": [
+    "AU-8(1)",
+    "AU-12(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "chronyd_configure_local_socket",
+   "title": "Configure chrony-wait.service to use Unix socket",
+   "severity": "low",
+   "refs": [
+    "CM-7(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "chronyd_no_chronyc_network",
+   "title": "Disable network management of chrony daemon",
+   "severity": "low",
+   "refs": [
+    "CM-7(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "chronyd_or_ntpd_set_maxpoll",
+   "title": "Configure Time Service Maxpoll Interval",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AU-8(1)(b)",
+    "AU-12(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "chronyd_server_directive",
+   "title": "Ensure Chrony is only configured with the server directive",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "chronyd_specify_remote_server",
+   "title": "A remote time server for Chrony is configured",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AU-8(1)(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "clean_components_post_updating",
+   "title": "Ensure dnf Removes Previous Package Versions",
+   "severity": "low",
+   "refs": [
+    "SI-2(6)",
+    "CM-11(a)",
+    "CM-11(b)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "configure_crypto_policy",
+   "title": "Configure System Cryptography Policy",
+   "severity": "high",
+   "refs": [
+    "AC-17(a)",
+    "AC-17(2)",
+    "CM-6(a)",
+    "MA-4(6)",
+    "SC-13",
+    "SC-12(2)",
+    "SC-12(3)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "configure_libreswan_crypto_policy",
+   "title": "Configure Libreswan to use System Crypto Policy",
+   "severity": "high",
+   "refs": [
+    "CM-6(a)",
+    "MA-4(6)",
+    "SC-13",
+    "SC-12(2)",
+    "SC-12(3)"
+   ],
+   "before": "not-run",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "configure_opensc_card_drivers",
+   "title": "Configure opensc Smart Card Drivers",
+   "severity": "medium",
+   "refs": [
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(3)",
+    "IA-2(4)",
+    "IA-2(6)",
+    "IA-2(7)",
+    "IA-2(11)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "configure_usbguard_auditbackend",
+   "title": "Log USBGuard daemon audit events using Linux Audit",
+   "severity": "low",
+   "refs": [
+    "AU-2",
+    "CM-8(3)",
+    "IA-3"
+   ],
+   "before": "not-run",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "dir_group_ownership_library_dirs",
+   "title": "Verify that Shared Library Directories Have Root Group Ownership",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "dir_ownership_library_dirs",
+   "title": "Verify that Shared Library Directories Have Root Ownership",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "dir_permissions_library_dirs",
+   "title": "Verify that Shared Library Directories Have Restrictive Permissions",
+   "severity": "medium",
+   "refs": [
+    "CM-5",
+    "CM-5(6)",
+    "CM-5(6).1"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "dir_perms_world_writable_sticky_bits",
+   "title": "Verify that All World-Writable Directories Have Sticky Bits Set",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "dir_perms_world_writable_system_owned",
+   "title": "Ensure All World-Writable Directories Are Owned by a System Account",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "directory_group_ownership_var_log_audit",
+   "title": "System Audit Directories Must Be Group Owned By Root",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)",
+    "AU-9(4)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "directory_groupowner_sshd_config_d",
+   "title": "Verify Group Who Owns SSH Server Configuration Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "directory_owner_sshd_config_d",
+   "title": "Verify Owner on SSH Server Configuration Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "directory_ownership_var_log_audit",
+   "title": "System Audit Directories Must Be Owned By Root",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)",
+    "AU-9(4)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "directory_permissions_sshd_config_d",
+   "title": "Verify Permissions on SSH Server Config File",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "disable_ctrlaltdel_burstaction",
+   "title": "Disable Ctrl-Alt-Del Burst Action",
+   "severity": "high",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "disable_ctrlaltdel_reboot",
+   "title": "Disable Ctrl-Alt-Del Reboot Activation",
+   "severity": "high",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "disable_host_auth",
+   "title": "Disable Host-Based Authentication",
+   "severity": "medium",
+   "refs": [
+    "AC-3",
+    "AC-17(a)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "disallow_bypass_password_sudo",
+   "title": "Disallow Configuration to Bypass Password Requirements for Privilege Escalation",
+   "severity": "medium",
+   "refs": [
+    "IA-11"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "enable_authselect",
+   "title": "Enable authselect",
+   "severity": "medium",
+   "refs": [
+    "AC-3"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "ensure_almalinux_gpgkey_installed",
+   "title": "Ensure AlmaLinux GPG Key Installed",
+   "severity": "high",
+   "refs": [
+    "CM-5(3)",
+    "SI-7",
+    "SC-12",
+    "SC-12(3)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "ensure_epel_repos_disabled",
+   "title": "Ensure EPEL Repository is Disabled",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "ensure_gpgcheck_globally_activated",
+   "title": "Ensure gpgcheck Enabled In Main dnf Configuration",
+   "severity": "high",
+   "refs": [
+    "CM-5(3)",
+    "SI-7",
+    "SC-12",
+    "SC-12(3)",
+    "CM-6(a)",
+    "SA-12",
+    "SA-12(10)",
+    "CM-11(a)",
+    "CM-11(b)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "ensure_gpgcheck_local_packages",
+   "title": "Ensure gpgcheck Enabled for Local Packages",
+   "severity": "high",
+   "refs": [
+    "CM-11(a)",
+    "CM-11(b)",
+    "CM-6(a)",
+    "CM-5(3)",
+    "SA-12",
+    "SA-12(10)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "ensure_gpgcheck_never_disabled",
+   "title": "Ensure gpgcheck Enabled for All dnf Package Repositories",
+   "severity": "high",
+   "refs": [
+    "CM-5(3)",
+    "SI-7",
+    "SC-12",
+    "SC-12(3)",
+    "CM-6(a)",
+    "SA-12",
+    "SA-12(10)",
+    "CM-11(a)",
+    "CM-11(b)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "fapolicy_default_deny",
+   "title": "Configure Fapolicy Module to Employ a Deny-all, Permit-by-exception Policy to Allow the Execution of Authorized Software Programs.",
+   "severity": "medium",
+   "refs": [
+    "CM-7 (2)",
+    "CM-7 (5) (b)",
+    "CM-6 b"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_audit_tools_group_ownership",
+   "title": "Audit Tools Must Be Group-owned by Root",
+   "severity": "medium",
+   "refs": [
+    "AU-9"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_audit_tools_ownership",
+   "title": "Audit Tools Must Be Owned by Root",
+   "severity": "medium",
+   "refs": [
+    "AU-9"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_audit_tools_permissions",
+   "title": "Audit Tools Must Have a Mode of 0755 or Less Permissive",
+   "severity": "medium",
+   "refs": [
+    "AU-9"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_backup_etc_group",
+   "title": "Verify Group Who Owns Backup group File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_backup_etc_gshadow",
+   "title": "Verify Group Who Owns Backup gshadow File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_backup_etc_passwd",
+   "title": "Verify Group Who Owns Backup passwd File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_backup_etc_shadow",
+   "title": "Verify User Who Owns Backup shadow File",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_cron_d",
+   "title": "Verify Group Who Owns cron.d",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_cron_daily",
+   "title": "Verify Group Who Owns cron.daily",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_cron_deny",
+   "title": "Verify Group Who Owns cron.deny",
+   "severity": "medium",
+   "refs": [
+    "CM-6 b"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_cron_hourly",
+   "title": "Verify Group Who Owns cron.hourly",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_cron_monthly",
+   "title": "Verify Group Who Owns cron.monthly",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_cron_weekly",
+   "title": "Verify Group Who Owns cron.weekly",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_crontab",
+   "title": "Verify Group Who Owns Crontab",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_etc_group",
+   "title": "Verify Group Who Owns group File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_etc_gshadow",
+   "title": "Verify Group Who Owns gshadow File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_etc_passwd",
+   "title": "Verify Group Who Owns passwd File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_etc_shadow",
+   "title": "Verify Group Who Owns shadow File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_grub2_cfg",
+   "title": "Verify /boot/grub2/grub.cfg Group Ownership",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_sshd_config",
+   "title": "Verify Group Who Owns SSH Server config file",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_sshd_drop_in_config",
+   "title": "Verify Group Who Owns SSH Server Configuration Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_var_log",
+   "title": "Verify Group Who Owns /var/log Directory",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupowner_var_log_messages",
+   "title": "Verify Group Who Owns /var/log/messages File",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupownership_audit_configuration",
+   "title": "Audit Configuration Files Must Be Owned By Group root",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupownership_home_directories",
+   "title": "All Interactive User Home Directories Must Be Group-Owned By The Primary Group",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_groupownership_system_commands_dirs",
+   "title": "Verify that system commands files are group owned by root or a system account",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_backup_etc_group",
+   "title": "Verify User Who Owns Backup group File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_backup_etc_gshadow",
+   "title": "Verify User Who Owns Backup gshadow File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_backup_etc_passwd",
+   "title": "Verify User Who Owns Backup passwd File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_backup_etc_shadow",
+   "title": "Verify Group Who Owns Backup shadow File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_cron_d",
+   "title": "Verify Owner on cron.d",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_cron_daily",
+   "title": "Verify Owner on cron.daily",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_cron_deny",
+   "title": "Verify Owner on cron.deny",
+   "severity": "medium",
+   "refs": [
+    "CM-6 b"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_cron_hourly",
+   "title": "Verify Owner on cron.hourly",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_cron_monthly",
+   "title": "Verify Owner on cron.monthly",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_cron_weekly",
+   "title": "Verify Owner on cron.weekly",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_crontab",
+   "title": "Verify Owner on crontab",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_etc_group",
+   "title": "Verify User Who Owns group File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_etc_gshadow",
+   "title": "Verify User Who Owns gshadow File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_etc_passwd",
+   "title": "Verify User Who Owns passwd File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_etc_shadow",
+   "title": "Verify User Who Owns shadow File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_grub2_cfg",
+   "title": "Verify /boot/grub2/grub.cfg User Ownership",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_sshd_config",
+   "title": "Verify Owner on SSH Server config file",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_sshd_drop_in_config",
+   "title": "Verify Owner on SSH Server Configuration Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_var_log",
+   "title": "Verify User Who Owns /var/log Directory",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_owner_var_log_messages",
+   "title": "Verify User Who Owns /var/log/messages File",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_ownership_audit_configuration",
+   "title": "Audit Configuration Files Must Be Owned By Root",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_ownership_binary_dirs",
+   "title": "Verify that System Executables Have Root Ownership",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_ownership_library_dirs",
+   "title": "Verify that Shared Library Files Have Root Ownership",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permission_user_init_files_root",
+   "title": "Ensure All User Initialization Files Have Mode 0740 Or Less Permissive",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_audit_configuration_stig",
+   "title": "Audit Configuration Files Permissions are 600 or More Restrictive",
+   "severity": "medium",
+   "refs": [
+    "AU-12 b"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_backup_etc_group",
+   "title": "Verify Permissions on Backup group File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_backup_etc_gshadow",
+   "title": "Verify Permissions on Backup gshadow File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_backup_etc_passwd",
+   "title": "Verify Permissions on Backup passwd File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_backup_etc_shadow",
+   "title": "Verify Permissions on Backup shadow File",
+   "severity": "medium",
+   "refs": [
+    "AC-6 (1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_binary_dirs",
+   "title": "Verify that System Executables Have Restrictive Permissions",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_cron_not_modified",
+   "title": "Verify Permissions on Cron Configuration Files Are Not Modified",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "CM-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_etc_group",
+   "title": "Verify Permissions on group File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_etc_gshadow",
+   "title": "Verify Permissions on gshadow File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_etc_passwd",
+   "title": "Verify Permissions on passwd File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_etc_shadow",
+   "title": "Verify Permissions on shadow File",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_home_directories",
+   "title": "All Interactive User Home Directories Must Have mode 0750 Or Less Permissive",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_library_dirs",
+   "title": "Verify that Shared Library Files Have Restrictive Permissions",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "CM-5(6)",
+    "CM-5(6).1",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_sshd_config",
+   "title": "Verify Permissions on SSH Server config file",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_sshd_drop_in_config",
+   "title": "Verify Permissions on SSH Server Config File",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_sshd_private_key",
+   "title": "Verify Permissions on SSH Server Private *_key Key Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_sshd_pub_key",
+   "title": "Verify Permissions on SSH Server Public *.pub Key Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_ungroupowned",
+   "title": "Ensure All Files Are Owned by a Group",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_var_log",
+   "title": "Verify Permissions on /var/log Directory",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_var_log_audit",
+   "title": "System Audit Logs Must Have Mode 0640 or Less Permissive",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)",
+    "AU-9(4)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_permissions_var_log_messages",
+   "title": "Verify Permissions on /var/log/messages File",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "file_sshd_50_redhat_exists",
+   "title": "The File /etc/ssh/sshd_config.d/50-redhat.conf Must Exist",
+   "severity": "medium",
+   "refs": [
+    "AC-17 (2)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "fips_crypto_subpolicy",
+   "title": "FIPS Must Use a Supported Subpolicy",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "fips_custom_stig_sub_policy",
+   "title": "Implement STIG Sub Crypto Policy",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "firewalld-backend",
+   "title": "Configure Firewalld to Use the Nftables Backend",
+   "severity": "medium",
+   "refs": [
+    "SC-5"
+   ],
+   "before": "not-run",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "firewalld_sshd_port_enabled",
+   "title": "Enable SSH Server firewalld Firewall Exception",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-6(b)",
+    "CM-7(a)",
+    "CM-7(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "gid_passwd_group_same",
+   "title": "All GIDs referenced in /etc/passwd must be defined in /etc/group",
+   "severity": "low",
+   "refs": [
+    "IA-2",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "group_unique_id",
+   "title": "Ensure All Groups on the System Have Unique Group ID",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_admin_username",
+   "title": "Set the Boot Loader Admin Username to a Non-Default Value",
+   "severity": "high",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_audit_argument",
+   "title": "Enable Auditing for Processes Which Start Prior to the Audit Daemon",
+   "severity": "low",
+   "refs": [
+    "AC-17(1)",
+    "AU-14(1)",
+    "AU-10",
+    "CM-6(a)",
+    "IR-5(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_audit_backlog_limit_argument",
+   "title": "Extend Audit Backlog Limit for the Audit Daemon",
+   "severity": "low",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_disable_interactive_boot",
+   "title": "Verify that Interactive Boot is Disabled",
+   "severity": "medium",
+   "refs": [
+    "SC-2(1)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_init_on_free",
+   "title": "The system must booted with init_on_free=1",
+   "severity": "medium",
+   "refs": [
+    "SC-3"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_page_poison_argument",
+   "title": "Enable page allocator poisoning",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_password",
+   "title": "Set Boot Loader Password in grub2",
+   "severity": "high",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_pti_argument",
+   "title": "Enable Kernel Page-Table Isolation (KPTI)",
+   "severity": "low",
+   "refs": [
+    "SI-16"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "grub2_vsyscall_argument",
+   "title": "Disable vsyscalls",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "harden_sshd_ciphers_openssh_conf_crypto_policy",
+   "title": "Configure SSH Client to Use FIPS 140 Validated Ciphers: openssh.config",
+   "severity": "high",
+   "refs": [
+    "AC-17(2)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "harden_sshd_ciphers_opensshserver_conf_crypto_policy",
+   "title": "Configure SSH Server to Use FIPS 140-2 Validated Ciphers: opensshserver.config",
+   "severity": "medium",
+   "refs": [
+    "AC-17(2)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "harden_sshd_macs_openssh_conf_crypto_policy",
+   "title": "Configure SSH Client to Use FIPS 140-2 Validated MACs: openssh.config",
+   "severity": "medium",
+   "refs": [
+    "AC-17(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "harden_sshd_macs_opensshserver_conf_crypto_policy",
+   "title": "Configure SSH Server to Use FIPS 140-2 Validated MACs: opensshserver.config",
+   "severity": "medium",
+   "refs": [
+    "AC-17(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "install_smartcard_packages",
+   "title": "Install Smart Card Packages For Multifactor Authentication",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "installed_OS_is_vendor_supported",
+   "title": "The Installed Operating System Is Vendor Supported",
+   "severity": "high",
+   "refs": [
+    "CM-6(a)",
+    "MA-6",
+    "SA-13(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_atm_disabled",
+   "title": "Disable ATM Support",
+   "severity": "medium",
+   "refs": [
+    "AC-18"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_bluetooth_disabled",
+   "title": "Disable Bluetooth Kernel Module",
+   "severity": "medium",
+   "refs": [
+    "AC-18(a)",
+    "AC-18(3)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_can_disabled",
+   "title": "Disable CAN Support",
+   "severity": "medium",
+   "refs": [
+    "AC-18"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_cramfs_disabled",
+   "title": "Disable Mounting of cramfs",
+   "severity": "low",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_firewire-core_disabled",
+   "title": "Disable IEEE 1394 (FireWire) Support",
+   "severity": "low",
+   "refs": [
+    "AC-18"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_sctp_disabled",
+   "title": "Disable SCTP Support",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_tipc_disabled",
+   "title": "Disable TIPC Support",
+   "severity": "low",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "kernel_module_usb-storage_disabled",
+   "title": "Disable Modprobe Loading of USB Storage Driver",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "logind_session_timeout",
+   "title": "Configure Logind to terminate idle sessions after certain time of inactivity",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-17(a)",
+    "AC-2(5)",
+    "AC-12",
+    "AC-17(a)",
+    "SC-10",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_boot_efi_nosuid",
+   "title": "Add nosuid Option to /boot/efi",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_boot_nodev",
+   "title": "Add nodev Option to /boot",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_boot_nosuid",
+   "title": "Add nosuid Option to /boot",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_dev_shm_nodev",
+   "title": "Add nodev Option to /dev/shm",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_dev_shm_noexec",
+   "title": "Add noexec Option to /dev/shm",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_dev_shm_nosuid",
+   "title": "Add nosuid Option to /dev/shm",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_home_noexec",
+   "title": "Add noexec Option to /home",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_nodev_nonroot_local_partitions",
+   "title": "Add nodev Option to Non-Root Local Partitions",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_nodev_removable_partitions",
+   "title": "Add nodev Option to Removable Media Partitions",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_noexec_removable_partitions",
+   "title": "Add noexec Option to Removable Media Partitions",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "mount_option_nosuid_removable_partitions",
+   "title": "Add nosuid Option to Removable Media Partitions",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-6",
+    "AC-6(1)",
+    "MP-7"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "network_configure_name_resolution",
+   "title": "Configure Multiple DNS Servers in /etc/resolv.conf",
+   "severity": "medium",
+   "refs": [
+    "SC-20(a)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "network_sniffer_disabled",
+   "title": "Ensure System is Not Acting as a Network Sniffer",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "CM-7(2)",
+    "MA-3"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "networkmanager_dns_mode",
+   "title": "NetworkManager DNS Mode Must Be Must Configured",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "no_empty_passwords",
+   "title": "Prevent Login to Accounts With Empty Password",
+   "severity": "high",
+   "refs": [
+    "IA-5(1)(a)",
+    "IA-5(c)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "no_empty_passwords_etc_shadow",
+   "title": "Ensure There Are No Accounts With Blank or Null Passwords",
+   "severity": "high",
+   "refs": [
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "no_files_unowned_by_user",
+   "title": "Ensure All Files Are Owned by a User",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "no_host_based_files",
+   "title": "Remove Host-Based Authentication Files",
+   "severity": "high",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "no_shelllogin_for_systemaccounts",
+   "title": "Ensure that System Accounts Do Not Run a Shell Upon Login",
+   "severity": "medium",
+   "refs": [
+    "AC-6",
+    "CM-6(a)",
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "no_user_host_based_files",
+   "title": "Remove User Host-Based Authentication Files",
+   "severity": "high",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_aide_installed",
+   "title": "Install AIDE",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_audispd-plugins_installed",
+   "title": "Install audispd-plugins Package",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_audit_installed",
+   "title": "Ensure the audit Subsystem is Installed",
+   "severity": "medium",
+   "refs": [
+    "AC-7(a)",
+    "AU-7(1)",
+    "AU-7(2)",
+    "AU-14",
+    "AU-12(2)",
+    "AU-2(a)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_chrony_installed",
+   "title": "The Chrony package is installed",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_crypto-policies_installed",
+   "title": "Install crypto-policies package",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_fapolicyd_installed",
+   "title": "Install fapolicyd Package",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "SI-4(22)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_firewalld_installed",
+   "title": "Install firewalld Package",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_gnutls-utils_installed",
+   "title": "Ensure gnutls-utils is installed",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_gssproxy_removed",
+   "title": "Uninstall gssproxy Package",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_iprutils_removed",
+   "title": "Uninstall iprutils Package",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_libreswan_installed",
+   "title": "Install libreswan Package",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_nfs-utils_removed",
+   "title": "Uninstall nfs-utils Package",
+   "severity": "low",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_nss-tools_installed",
+   "title": "Ensure nss-tools is installed",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_opensc_installed",
+   "title": "Install the opensc Package For Multifactor Authentication",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_openssh-clients_installed",
+   "title": "Install OpenSSH client software",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_openssh-server_installed",
+   "title": "Install the OpenSSH Server Package",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_pcsc-lite_installed",
+   "title": "Install the pcsc-lite package",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_policycoreutils-python-utils_installed",
+   "title": "Install policycoreutils-python-utils package",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_policycoreutils_installed",
+   "title": "Install policycoreutils Package",
+   "severity": "low",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_postfix_installed",
+   "title": "The Postfix package is installed",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_rsyslog-gnutls_installed",
+   "title": "Ensure rsyslog-gnutls is installed",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_rsyslog_installed",
+   "title": "Ensure rsyslog is Installed",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_s-nail_installed",
+   "title": "The s-nail Package Is Installed",
+   "severity": "medium",
+   "refs": [
+    "CM-3(5)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_sendmail_removed",
+   "title": "Uninstall Sendmail Package",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_subscription-manager_installed",
+   "title": "Install subscription-manager Package",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_sudo_installed",
+   "title": "Install sudo Package",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_telnet-server_removed",
+   "title": "Uninstall telnet-server Package",
+   "severity": "high",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_tftp-server_removed",
+   "title": "Uninstall tftp-server Package",
+   "severity": "high",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_tuned_removed",
+   "title": "Uninstall tuned Package",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_usbguard_installed",
+   "title": "Install usbguard Package",
+   "severity": "medium",
+   "refs": [
+    "CM-8(3)",
+    "IA-3"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "package_vsftpd_removed",
+   "title": "Uninstall vsftpd Package",
+   "severity": "high",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "IA-5(1)(c)",
+    "IA-5(1).1(v)",
+    "CM-7",
+    "CM-7.1(ii)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "partition_for_home",
+   "title": "Ensure /home Located On Separate Partition",
+   "severity": "low",
+   "refs": [
+    "CM-6(a)",
+    "SC-5(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "partition_for_tmp",
+   "title": "Ensure /tmp Located On Separate Partition",
+   "severity": "low",
+   "refs": [
+    "CM-6(a)",
+    "SC-5(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "partition_for_var",
+   "title": "Ensure /var Located On Separate Partition",
+   "severity": "low",
+   "refs": [
+    "CM-6(a)",
+    "SC-5(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "partition_for_var_log",
+   "title": "Ensure /var/log Located On Separate Partition",
+   "severity": "low",
+   "refs": [
+    "CM-6(a)",
+    "AU-4",
+    "SC-5(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "partition_for_var_log_audit",
+   "title": "Ensure /var/log/audit Located On Separate Partition",
+   "severity": "low",
+   "refs": [
+    "CM-6(a)",
+    "AU-4",
+    "SC-5(2)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "partition_for_var_tmp",
+   "title": "Ensure /var/tmp Located On Separate Partition",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "postfix_client_configure_mail_alias",
+   "title": "Configure System to Forward All Mail For The Root Account",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "postfix_client_configure_mail_alias_postmaster",
+   "title": "Configure System to Forward All Mail From Postmaster to The Root Account",
+   "severity": "medium",
+   "refs": [
+    "AU-5(a)",
+    "AU-5.1(ii)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "postfix_prevent_unrestricted_relay",
+   "title": "Prevent Unrestricted Mail Relaying",
+   "severity": "medium",
+   "refs": [],
+   "before": "not-run",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "require_emergency_target_auth",
+   "title": "Require Authentication for Emergency Systemd Target",
+   "severity": "medium",
+   "refs": [
+    "IA-2",
+    "AC-3",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "require_singleuser_auth",
+   "title": "Require Authentication for Single User Mode",
+   "severity": "medium",
+   "refs": [
+    "IA-2",
+    "AC-3",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "root_permissions_syslibrary_files",
+   "title": "Verify the system-wide library files in directories\n\"/lib\", \"/lib64\", \"/usr/lib/\" and \"/usr/lib64\" are group-owned by root.",
+   "severity": "medium",
+   "refs": [
+    "CM-5(6)",
+    "CM-5(6).1"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rootfiles_configured",
+   "title": "Ensure rootfiles tmpfile.d is Configured Correctly",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_cron_logging",
+   "title": "Ensure cron Is Logging To Rsyslog",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_encrypt_offload_actionsendstreamdriverauthmode",
+   "title": "Ensure Rsyslog Authenticates Off-Loaded Audit Records",
+   "severity": "medium",
+   "refs": [
+    "AU-4(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_encrypt_offload_actionsendstreamdrivermode",
+   "title": "Ensure Rsyslog Encrypts Off-Loaded Audit Records",
+   "severity": "medium",
+   "refs": [
+    "AU-4(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_encrypt_offload_defaultnetstreamdriver",
+   "title": "Ensure Rsyslog Encrypts Off-Loaded Audit Records",
+   "severity": "medium",
+   "refs": [
+    "AU-4(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_nolisten",
+   "title": "Ensure rsyslog Does Not Accept Remote Messages Unless Acting As Log Server",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_remote_access_monitoring",
+   "title": "Ensure remote access methods are monitored in Rsyslog",
+   "severity": "medium",
+   "refs": [
+    "AC-17(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "rsyslog_remote_loghost",
+   "title": "Ensure Logs Sent To Remote Host",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AU-4(1)",
+    "AU-9(2)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "selinux_all_devicefiles_labeled",
+   "title": "Ensure No Device Files are Unlabeled by SELinux",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-3(3)(a)",
+    "AC-6"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "selinux_context_elevation_for_sudo",
+   "title": "Elevate The SELinux Context When An Administrator Calls The Sudo Command",
+   "severity": "medium",
+   "refs": [
+    "AC-3(4)",
+    "AC-6(10)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "selinux_policytype",
+   "title": "Configure SELinux Policy",
+   "severity": "medium",
+   "refs": [
+    "AC-3",
+    "AC-3(3)(a)",
+    "AU-9",
+    "SC-7(21)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "selinux_state",
+   "title": "Ensure SELinux State is Enforcing",
+   "severity": "high",
+   "refs": [
+    "AC-3",
+    "AC-3(3)(a)",
+    "AU-9",
+    "SC-7(21)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_auditd_enabled",
+   "title": "Enable auditd Service",
+   "severity": "medium",
+   "refs": [
+    "AC-2(g)",
+    "AU-3",
+    "AU-10",
+    "AU-2(d)",
+    "AU-12(c)",
+    "AU-14(1)",
+    "AC-6(9)",
+    "CM-6(a)",
+    "SI-4(23)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_chronyd_enabled",
+   "title": "The Chronyd service is enabled",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_debug-shell_disabled",
+   "title": "Disable debug-shell SystemD Service",
+   "severity": "medium",
+   "refs": [
+    "CM-6"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_fapolicyd_enabled",
+   "title": "Enable the File Access Policy Service",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "SI-4(22)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_firewalld_enabled",
+   "title": "Verify firewalld Enabled",
+   "severity": "medium",
+   "refs": [
+    "AC-4",
+    "CM-7(b)",
+    "CA-3(5)",
+    "SC-7(21)",
+    "CM-6(a)"
+   ],
+   "before": "not-run",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_kdump_disabled",
+   "title": "Disable KDump Kernel Crash Analyzer (kdump)",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_pcscd_enabled",
+   "title": "Enable the pcscd Service",
+   "severity": "medium",
+   "refs": [
+    "IA-2(1)",
+    "IA-2(2)",
+    "IA-2(3)",
+    "IA-2(4)",
+    "IA-2(6)",
+    "IA-2(7)",
+    "IA-2(11)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_rsyslog_enabled",
+   "title": "Enable rsyslog Service",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AU-4(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_sshd_enabled",
+   "title": "Enable the OpenSSH Service",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "SC-8",
+    "SC-8(1)",
+    "SC-8(2)",
+    "SC-8(3)",
+    "SC-8(4)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_systemd-journald_enabled",
+   "title": "Enable systemd-journald Service",
+   "severity": "medium",
+   "refs": [
+    "SC-24"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "service_usbguard_enabled",
+   "title": "Enable the USBGuard Service",
+   "severity": "medium",
+   "refs": [
+    "CM-8(3)(a)",
+    "IA-3"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "set_password_hashing_algorithm_libuserconf",
+   "title": "Set Password Hashing Algorithm in /etc/libuser.conf",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(c)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "set_password_hashing_algorithm_logindefs",
+   "title": "Set Password Hashing Algorithm in /etc/login.defs",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(c)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "set_password_hashing_algorithm_passwordauth",
+   "title": "Set PAM Password Hashing Algorithm - password-auth",
+   "severity": "medium",
+   "refs": [
+    "IA-5(c)",
+    "IA-5(1)(c)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_empty_passwords",
+   "title": "Disable SSH Access via Empty Passwords",
+   "severity": "high",
+   "refs": [
+    "AC-17(a)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_gssapi_auth",
+   "title": "Disable GSSAPI Authentication",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "AC-17(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_kerb_auth",
+   "title": "Disable Kerberos Authentication",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_rhosts",
+   "title": "Disable SSH Support for .rhosts Files",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_root_login",
+   "title": "Disable SSH Root Login",
+   "severity": "medium",
+   "refs": [
+    "AC-6(2)",
+    "AC-17(a)",
+    "IA-2",
+    "IA-2(5)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_user_known_hosts",
+   "title": "Disable SSH Support for User Known Hosts",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_disable_x11_forwarding",
+   "title": "Disable X11 Forwarding",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_do_not_permit_user_env",
+   "title": "Do Not Allow SSH Environment Options",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_enable_pam",
+   "title": "Enable PAM",
+   "severity": "medium",
+   "refs": [],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_enable_pubkey_auth",
+   "title": "Enable Public Key Authentication",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_enable_strictmodes",
+   "title": "Enable Use of Strict Mode Checking",
+   "severity": "medium",
+   "refs": [
+    "AC-6",
+    "AC-17(a)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_enable_warning_banner",
+   "title": "Enable SSH Warning Banner",
+   "severity": "medium",
+   "refs": [
+    "AC-8(a)",
+    "AC-8(c)",
+    "AC-17(a)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_include_crypto_policy",
+   "title": "SSHD Must Include System Crypto Policy Config File",
+   "severity": "medium",
+   "refs": [
+    "AC-17 (2)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_print_last_log",
+   "title": "Enable SSH Print Last Log",
+   "severity": "medium",
+   "refs": [
+    "AC-9",
+    "AC-9(1)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_rekey_limit",
+   "title": "Force frequent session key renegotiation",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_set_idle_timeout",
+   "title": "Set SSH Client Alive Interval",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-17(a)",
+    "AC-2(5)",
+    "AC-12",
+    "AC-17(a)",
+    "SC-10",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_set_keepalive",
+   "title": "Set SSH Client Alive Count Max",
+   "severity": "medium",
+   "refs": [
+    "AC-2(5)",
+    "AC-12",
+    "AC-17(a)",
+    "SC-10",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_set_loglevel_verbose",
+   "title": "Set SSH Daemon LogLevel to VERBOSE",
+   "severity": "medium",
+   "refs": [
+    "AC-17(a)",
+    "AC-17(1)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sshd_x11_use_localhost",
+   "title": "Prevent remote hosts from connecting to the proxy display",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sssd_certificate_verification",
+   "title": "Certificate status checking in SSSD",
+   "severity": "medium",
+   "refs": [
+    "IA-2(11)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sssd_enable_certmap",
+   "title": "Enable Certmap in SSSD",
+   "severity": "medium",
+   "refs": [
+    "IA-5 (2) (c)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "sssd_enable_smartcards",
+   "title": "Enable Smartcards in SSSD",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sssd_offline_cred_expiration",
+   "title": "Configure SSSD to Expire Offline Credentials",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "IA-5(13)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sudo_remove_no_authenticate",
+   "title": "Ensure Users Re-Authenticate for Privilege Escalation - sudo !authenticate",
+   "severity": "medium",
+   "refs": [
+    "IA-11",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sudo_remove_nopasswd",
+   "title": "Ensure Users Re-Authenticate for Privilege Escalation - sudo NOPASSWD",
+   "severity": "medium",
+   "refs": [
+    "IA-11",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "fail",
+   "waiver": "The build account needs passwordless sudo. It is deleted before the image is exported."
+  },
+  {
+   "rule": "sudo_require_reauthentication",
+   "title": "Require Re-Authentication When Using the sudo Command",
+   "severity": "medium",
+   "refs": [
+    "IA-11"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sudo_restrict_privilege_elevation_to_authorized",
+   "title": "The operating system must restrict privilege elevation to authorized personnel",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)",
+    "CM-6(iv)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sudoers_validate_passwd",
+   "title": "Ensure invoking users password for privilege escalation when using sudo",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_crypto_fips_enabled",
+   "title": "Set kernel parameter 'crypto.fips_enabled' to 1",
+   "severity": "high",
+   "refs": [
+    "SC-12(2)",
+    "SC-12(3)",
+    "IA-7",
+    "SC-13",
+    "CM-6(a)",
+    "SC-12"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_fs_protected_hardlinks",
+   "title": "Enable Kernel Parameter to Enforce DAC on Hardlinks",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_fs_protected_symlinks",
+   "title": "Enable Kernel Parameter to Enforce DAC on Symlinks",
+   "severity": "medium",
+   "refs": [
+    "CM-6(a)",
+    "AC-6(1)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_core_pattern",
+   "title": "Disable storing core dumps",
+   "severity": "medium",
+   "refs": [
+    "SC-7(10)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_dmesg_restrict",
+   "title": "Restrict Access to Kernel Message Buffer",
+   "severity": "low",
+   "refs": [
+    "SI-11(a)",
+    "SI-11(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_exec_shield",
+   "title": "Enable ExecShield via sysctl",
+   "severity": "medium",
+   "refs": [
+    "SC-39",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_kexec_load_disabled",
+   "title": "Disable Kernel Image Loading",
+   "severity": "medium",
+   "refs": [
+    "CM-6"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_kptr_restrict",
+   "title": "Restrict Exposed Kernel Pointer Addresses Access",
+   "severity": "medium",
+   "refs": [
+    "SC-30",
+    "SC-30(2)",
+    "SC-30(5)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_perf_event_paranoid",
+   "title": "Disallow kernel profiling by unprivileged users",
+   "severity": "low",
+   "refs": [
+    "AC-6"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_randomize_va_space",
+   "title": "Enable Randomized Layout of Virtual Address Space",
+   "severity": "medium",
+   "refs": [
+    "SC-30",
+    "SC-30(2)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_unprivileged_bpf_disabled",
+   "title": "Disable Access to Network bpf() Syscall From Unprivileged Processes",
+   "severity": "medium",
+   "refs": [
+    "AC-6",
+    "SC-7(10)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_kernel_yama_ptrace_scope",
+   "title": "Restrict usage of ptrace to descendant processes",
+   "severity": "medium",
+   "refs": [
+    "SC-7(10)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_core_bpf_jit_harden",
+   "title": "Harden the operation of the BPF just-in-time compiler",
+   "severity": "medium",
+   "refs": [
+    "CM-6",
+    "SC-7(10)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_all_accept_redirects",
+   "title": "Disable Accepting ICMP Redirects for All IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_all_accept_source_route",
+   "title": "Disable Kernel Parameter for Accepting Source-Routed Packets on all IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_all_forwarding",
+   "title": "Disable Kernel Parameter for IPv4 Forwarding on all IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_all_log_martians",
+   "title": "Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces",
+   "severity": "unknown",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5(3)(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_all_rp_filter",
+   "title": "Enable Kernel Parameter to Use Reverse Path Filtering on all IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_all_send_redirects",
+   "title": "Disable Kernel Parameter for Sending ICMP Redirects on all IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_default_accept_redirects",
+   "title": "Disable Kernel Parameter for Accepting ICMP Redirects by Default on IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_default_accept_source_route",
+   "title": "Disable Kernel Parameter for Accepting Source-Routed Packets on IPv4 Interfaces by Default",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5",
+    "SC-7(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_default_log_martians",
+   "title": "Enable Kernel Parameter to Log Martian Packets on all IPv4 Interfaces by Default",
+   "severity": "unknown",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5(3)(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_default_rp_filter",
+   "title": "Enable Kernel Parameter to Use Reverse Path Filtering on all IPv4 Interfaces by Default",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_conf_default_send_redirects",
+   "title": "Disable Kernel Parameter for Sending ICMP Redirects on all IPv4 Interfaces by Default",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5",
+    "CM-6(a)",
+    "SC-7(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_icmp_echo_ignore_broadcasts",
+   "title": "Enable Kernel Parameter to Ignore ICMP Broadcast Echo Requests on IPv4 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_icmp_ignore_bogus_error_responses",
+   "title": "Enable Kernel Parameter to Ignore Bogus ICMP Error Responses on IPv4 Interfaces",
+   "severity": "unknown",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv4_tcp_syncookies",
+   "title": "Enable Kernel Parameter to Use TCP Syncookies on Network Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "SC-5(1)",
+    "SC-5(2)",
+    "SC-5(3)(a)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_all_accept_ra",
+   "title": "Configure Accepting Router Advertisements on All IPv6 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_all_accept_redirects",
+   "title": "Disable Accepting ICMP Redirects for All IPv6 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_all_accept_source_route",
+   "title": "Disable Kernel Parameter for Accepting Source-Routed Packets on all IPv6 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_all_forwarding",
+   "title": "Disable Kernel Parameter for IPv6 Forwarding",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_default_accept_ra",
+   "title": "Disable Accepting Router Advertisements on all IPv6 Interfaces by Default",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_default_accept_redirects",
+   "title": "Disable Kernel Parameter for Accepting ICMP Redirects by Default on IPv6 Interfaces",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_net_ipv6_conf_default_accept_source_route",
+   "title": "Disable Kernel Parameter for Accepting Source-Routed Packets on IPv6 Interfaces by Default",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)",
+    "CM-6(b)",
+    "CM-6.1(iv)"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "sysctl_user_max_user_namespaces_no_remediation",
+   "title": "Disable the use of user namespaces",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "usbguard_generate_policy",
+   "title": "Generate USBGuard Policy",
+   "severity": "medium",
+   "refs": [
+    "CM-8(3)(a)",
+    "IA-3"
+   ],
+   "before": "fail",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "use_pam_wheel_for_su",
+   "title": "Enforce usage of pam_wheel for su authentication",
+   "severity": "medium",
+   "refs": [],
+   "before": "fail",
+   "after": "fail",
+   "waiver": null
+  },
+  {
+   "rule": "xwindows_remove_packages",
+   "title": "Disable graphical user interface",
+   "severity": "medium",
+   "refs": [
+    "CM-6(b)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  },
+  {
+   "rule": "xwindows_runlevel_target",
+   "title": "Disable Graphical Environment Startup By Setting Default Target",
+   "severity": "medium",
+   "refs": [
+    "CM-7(a)",
+    "CM-7(b)",
+    "CM-6(a)"
+   ],
+   "before": "pass",
+   "after": "pass",
+   "waiver": null
+  }
+ ],
+ "generated": "2026-12-22"
+}

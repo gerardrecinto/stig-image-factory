@@ -84,11 +84,12 @@ def main(argv=None):
     check.add_argument("--hardened", required=True)
     check.add_argument("--waivers", required=True)
     check.add_argument("--summary", help="write summary JSON here")
+    check.add_argument("--as-of", type=datetime.date.fromisoformat, help="judge waiver expiry on this date instead of today")
     skip = sub.add_parser("skip-tags", help="print waived rules as ansible --skip-tags")
     skip.add_argument("--waivers", required=True)
     args = parser.parse_args(argv)
 
-    waivers = load_waivers(args.waivers, datetime.date.today())
+    waivers = load_waivers(args.waivers, getattr(args, "as_of", None) or datetime.date.today())
     if args.command == "skip-tags":
         print(",".join(sorted(r for r, w in waivers.items() if not w["expired"])) or "never")
         return 0
