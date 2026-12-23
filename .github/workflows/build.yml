@@ -1,0 +1,47 @@
+name: build
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["docs/**", "**.md"]
+  pull_request:
+  schedule:
+    - cron: "0 12 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make test
+      - run: shellcheck scripts/*.sh
+      - uses: hashicorp/setup-terraform@v3
+      - run: terraform -chdir=terraform/vsphere fmt -check && terraform -chdir=terraform/vsphere init -backend=false -input=false && terraform -chdir=terraform/vsphere validate
+  jenkinsfile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint the Jenkinsfile with a real Jenkins controller
+        run: ./scripts/lint-jenkinsfile.sh
+  image:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 qemu-utils genisoimage >/dev/null
+      - run: sudo chmod 666 /dev/kvm
+      - run: make image
+      - run: make gate
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidence
+          path: |
+            out/*.xml
+            out/*.html
+            out/*.log
+            out/summary.json
+            out/SHA256SUMS
+            out/work/console.log

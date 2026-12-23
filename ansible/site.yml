@@ -1,0 +1,27 @@
+# Site settings applied after the SSG STIG playbook. Keep this short: anything the
+# SCAP content already remediates belongs to the upstream playbook, not here.
+- name: Site hardening on top of the STIG playbook
+  hosts: all
+  become: true
+  tasks:
+    - name: DoD style login banner
+      ansible.builtin.copy:
+        dest: /etc/issue.net
+        content: "Authorized use only. Activity on this system is monitored.\n"
+        owner: root
+        group: root
+        mode: "0644"
+
+    - name: Keep the audit and firewall services on
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        enabled: true
+        state: started
+      loop: [auditd, firewalld]
+
+    - name: Make sure ssh stays reachable through the firewall
+      ansible.posix.firewalld:
+        service: ssh
+        permanent: true
+        immediate: true
+        state: enabled

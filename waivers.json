@@ -1,0 +1,6 @@
+{
+ "waivers": [
+  {"rule": "sudo_remove_nopasswd", "reason": "The build account needs passwordless sudo. It is deleted before the image is exported.", "expires": "2027-06-30"},
+  {"rule": "sudo_require_authentication", "reason": "Same build account. Deleted before export.", "expires": "2027-06-30"}
+ ]
+}
