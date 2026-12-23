@@ -1,7 +1,6 @@
 pipeline {
   agent { label 'kvm' }
   options {
-    timestamps()
     timeout(time: 90, unit: 'MINUTES')
     disableConcurrentBuilds()
   }
