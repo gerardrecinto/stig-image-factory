@@ -45,12 +45,15 @@
         replace: '\1grubadmin'
 
     # Random and never stored, so nobody can edit boot entries until the operator
-    # runs grub2-setpassword. Normal boot does not ask for it.
+    # runs grub2-setpassword (it needs a terminal, so it cannot be used here). Normal boot does not ask for it.
     - name: Set a GRUB password
       ansible.builtin.shell: |
         set -o pipefail
         p=$(head -c 24 /dev/urandom | base64)
-        printf '%s\n%s\n' "$p" "$p" | grub2-setpassword
+        hash=$(printf '%s\n%s\n' "$p" "$p" | grub2-mkpasswd-pbkdf2 | awk '/grub\.pbkdf2/ {print $NF}')
+        test -n "$hash"
+        umask 077
+        echo "GRUB2_PASSWORD=$hash" > /boot/grub2/user.cfg
       args:
         executable: /bin/bash
         creates: /boot/grub2/user.cfg
